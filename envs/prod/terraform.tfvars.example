@@ -1,0 +1,12 @@
+# Copy to terraform.tfvars (git-ignored) and adjust.
+region = "ap-south-1"
+
+kubernetes_version = "1.36"
+
+# The API endpoint is private in prod. Run Terraform from a runner inside the
+# VPC or over VPN. To allow a public endpoint for a known IP instead:
+# endpoint_public_access = true
+# admin_cidrs            = ["203.0.113.10/32"]
+
+# Set to your audit-log retention requirement.
+audit_log_retention_days = 2555

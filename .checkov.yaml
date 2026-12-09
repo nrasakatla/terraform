@@ -1,0 +1,20 @@
+# Checks skipped across the repo, each with the reason. Everything else must pass.
+framework:
+  - terraform
+  - github_actions
+skip-check:
+  # Registry modules are pinned by version and recorded in .terraform.lock.hcl
+  - CKV_TF_1
+  # The module takes the first N AZs in the region; adding an AZ does not change that slice
+  - CKV_AWS_394
+  # Cross-region replication doubles storage cost; enable per bucket when DR requires it
+  - CKV_AWS_144
+  # Event notifications are wired up by whatever consumes the bucket (ingestion jobs, alerts)
+  - CKV2_AWS_62
+  # CloudTrail goes to S3 with log file validation; SNS and CloudWatch Logs delivery
+  # are left out to keep cost down and can be added when alerting is built on top
+  - CKV_AWS_252
+  - CKV2_AWS_10
+  # SLSA build-provenance rule for release builds; the manual plan workflow only
+  # takes a fixed choice (dev or prod) and produces no build artifact
+  - CKV_GHA_7

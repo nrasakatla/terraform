@@ -1,0 +1,33 @@
+# Set by Terraform (modules/eks). Required.
+clusterName: ""
+nodeRoleName: ""
+
+# Node image. Pin a specific version (for example al2023@v20261101) in production
+# so node images only change when you decide.
+amiAlias: al2023@latest
+
+architectures:
+  - amd64
+
+# c = compute optimised, m = general purpose, r = memory optimised
+instanceCategories:
+  - c
+  - m
+  - r
+
+# Only current-generation instance families
+minInstanceGeneration: 5
+
+# Upper bound on total vCPU each pool may launch (cost guardrail)
+spotCpuLimit: 64
+onDemandCpuLimit: 32
+
+rootVolumeSize: 50Gi
+
+disruption:
+  consolidationPolicy: WhenEmptyOrUnderutilized
+  consolidateAfter: 1m
+  # Replace nodes at least every 30 days so they pick up new AMIs
+  expireAfter: 720h
+  # Never disrupt more than this share of a pool's nodes at once
+  budgetNodes: "10%"

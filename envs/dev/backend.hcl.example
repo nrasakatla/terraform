@@ -1,0 +1,7 @@
+# Copy to backend.hcl (git-ignored), then: terraform init -backend-config=backend.hcl
+# Create the bucket first with ../../bootstrap.
+bucket       = "REPLACE-with-your-state-bucket"
+key          = "platform/dev/terraform.tfstate"
+region       = "ap-south-1"
+encrypt      = true
+use_lockfile = true

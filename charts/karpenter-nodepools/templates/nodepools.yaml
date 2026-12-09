@@ -1,0 +1,44 @@
+{{- /*
+Two pools share one EC2NodeClass:
+  spot      - weight 50, preferred for stateless and batch workloads
+  on-demand - weight 10, the fallback when Spot is unavailable, and the target
+              for workloads that pin themselves with
+              nodeSelector: { karpenter.sh/capacity-type: on-demand }
+*/ -}}
+{{- $root := . -}}
+{{- range $pool := list (dict "name" "spot" "capacityType" "spot" "weight" 50 "cpu" .Values.spotCpuLimit) (dict "name" "on-demand" "capacityType" "on-demand" "weight" 10 "cpu" .Values.onDemandCpuLimit) }}
+---
+apiVersion: karpenter.sh/v1
+kind: NodePool
+metadata:
+  name: {{ $pool.name }}
+spec:
+  weight: {{ $pool.weight }}
+  template:
+    spec:
+      nodeClassRef:
+        group: karpenter.k8s.aws
+        kind: EC2NodeClass
+        name: default
+      expireAfter: {{ $root.Values.disruption.expireAfter }}
+      requirements:
+        - key: karpenter.sh/capacity-type
+          operator: In
+          values: [{{ $pool.capacityType | quote }}]
+        - key: kubernetes.io/arch
+          operator: In
+          values: {{ toJson $root.Values.architectures }}
+        - key: karpenter.k8s.aws/instance-category
+          operator: In
+          values: {{ toJson $root.Values.instanceCategories }}
+        - key: karpenter.k8s.aws/instance-generation
+          operator: Gt
+          values: [{{ $root.Values.minInstanceGeneration | toString | quote }}]
+  limits:
+    cpu: {{ $pool.cpu }}
+  disruption:
+    consolidationPolicy: {{ $root.Values.disruption.consolidationPolicy }}
+    consolidateAfter: {{ $root.Values.disruption.consolidateAfter }}
+    budgets:
+      - nodes: {{ $root.Values.disruption.budgetNodes | quote }}
+{{- end }}
