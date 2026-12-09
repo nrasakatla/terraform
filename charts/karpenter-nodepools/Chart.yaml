@@ -1,0 +1,5 @@
+apiVersion: v2
+name: karpenter-nodepools
+description: EC2NodeClass plus Spot and On-Demand NodePools for Karpenter v1
+type: application
+version: 0.1.0

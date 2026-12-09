@@ -1,0 +1,13 @@
+# Copy to terraform.tfvars (git-ignored) and adjust.
+region = "ap-south-1"
+
+# Your public IP or VPN egress as a /32. 203.0.113.10 is a documentation
+# address: replace it, or the API endpoint won't be reachable.
+admin_cidrs = ["203.0.113.10/32"]
+
+kubernetes_version = "1.36"
+
+# If prod lives in the same AWS account and region, run CloudTrail and
+# AWS Config from one environment only:
+# enable_cloudtrail = false
+# enable_config     = false

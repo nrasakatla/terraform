@@ -1,0 +1,27 @@
+# Terraform working directories and state
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+crash.*.log
+*.tfplan
+tfplan
+
+# Real variable and backend values stay out of git; the .example files are committed
+*.tfvars
+*.tfvars.json
+!*.tfvars.example
+backend.hcl
+
+# CLI overrides
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
+
+# Editors and OS
+.idea/
+.vscode/
+.DS_Store
